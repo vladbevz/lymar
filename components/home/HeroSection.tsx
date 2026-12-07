@@ -81,7 +81,7 @@ export default function HeroSection() {
           href="https://www.google.com/maps/place/?q=place_id:ChIJ59l4v819AUgRoj8GdINFgkM"
           target="_blank"
           rel="noopener noreferrer"
-          className="hero-rating mt-10 inline-flex items-center gap-3 border-t border-zinc-100 pt-6 group"
+          className="hero-rating mt-6 inline-flex items-center gap-3 group"
         >
           {/* Google coloured "G" */}
           <svg

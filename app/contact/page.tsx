@@ -130,11 +130,11 @@ export default function ContactPage() {
             </h2>
           </FadeUp>
 
-          <div className="grid grid-cols-1 gap-8 max-w-3xl">
+          <div className="grid grid-cols-1 gap-8 max-w-5xl">
             {cabinets.map((c) => (
               <FadeUp key={c.ville}>
-                <div className="border border-zinc-100 overflow-hidden">
-                  <div className="aspect-video relative bg-zinc-100">
+                <div className="border border-zinc-100 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+                  <div className="aspect-4/3 relative bg-zinc-100">
                     <MapboxMap
                       lng={c.lng}
                       lat={c.lat}
@@ -142,7 +142,7 @@ export default function ContactPage() {
                       alt={`Localisation ${c.ville}`}
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 md:p-10 flex flex-col justify-center">
                     <h3 className="font-logo text-2xl font-bold text-black mb-3">
                       {c.ville}
                     </h3>

@@ -55,11 +55,11 @@ export default function Header() {
         </div>
 
         {/* Desktop Nav — right side */}
-        <nav className="hidden lg:flex flex-1 items-center justify-end gap-6 pr-6 lg:pr-8">
+        <nav className="hidden lg:flex flex-1 items-center justify-end gap-4 xl:gap-6 pr-6 lg:pr-8">
           <div className="relative" ref={prestationsRef}>
             <button
               onClick={() => setPrestationsOpen((v) => !v)}
-              className="flex items-center gap-1 text-xs tracking-widest uppercase font-(family-name:--font-inter) text-zinc-500 hover:text-black transition-colors"
+              className="flex items-center gap-1 whitespace-nowrap text-xs tracking-widest uppercase font-(family-name:--font-inter) text-zinc-500 hover:text-black transition-colors"
             >
               Prestations
               <ChevronDown size={10} className={`transition-transform duration-200 ${prestationsOpen ? "rotate-180" : ""}`} />
@@ -84,7 +84,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-xs tracking-widest uppercase font-(family-name:--font-inter) text-zinc-500 hover:text-black transition-colors"
+              className="text-xs tracking-widest uppercase whitespace-nowrap font-(family-name:--font-inter) text-zinc-500 hover:text-black transition-colors"
             >
               {link.label}
             </Link>
