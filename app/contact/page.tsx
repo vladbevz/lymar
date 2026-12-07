@@ -142,7 +142,7 @@ export default function ContactPage() {
                       alt={`Localisation ${c.ville}`}
                     />
                   </div>
-                  <div className="p-6 md:p-10 flex flex-col justify-center">
+                  <div className="p-6 md:p-10 flex flex-col justify-center items-start">
                     <h3 className="font-logo text-2xl font-bold text-black mb-3">
                       {c.ville}
                     </h3>
