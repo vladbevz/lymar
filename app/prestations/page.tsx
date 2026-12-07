@@ -7,7 +7,7 @@ import BookingButtons from "@/components/BookingButtons";
 
 export const metadata: Metadata = {
   title: "Prestations — Maquillage Permanent & Pigmentation · Lymar Dermo Esthetic",
-  description: "Toutes les prestations de maquillage permanent : sourcils, lèvres, tricopigmentation, taches de rousseur, soins cils/sourcils, corrections. Saint-Georges-de-Didonne et Beaune.",
+  description: "Toutes les prestations de maquillage permanent : sourcils, lèvres, tricopigmentation, taches de rousseur, soins cils/sourcils, corrections. Saint-Georges-de-Didonne.",
   alternates: { canonical: "https://www.lymardermoesthetic.fr/prestations" },
 };
 
@@ -99,7 +99,7 @@ export default function PrestationsPage() {
               & précision
             </h1>
             <p className="font-(family-name:--font-inter) text-sm text-zinc-500 leading-relaxed max-w-sm mb-6">
-              Consultation personnalisée incluse (20 €, déduits si la prestation est confirmée). Sur rendez-vous uniquement — Saint-Georges-de-Didonne et Beaune.
+              Consultation personnalisée incluse (20 €, déduits si la prestation est confirmée). Sur rendez-vous uniquement — Saint-Georges-de-Didonne.
             </p>
             <p className="font-(family-name:--font-inter) text-xs tracking-[0.2em] uppercase text-zinc-400">
               {categories.length} catégories de prestations

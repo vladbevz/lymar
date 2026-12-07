@@ -42,7 +42,7 @@ export default function IntroSection() {
 
             <FadeUp delay={0.25}>
               <p className="font-(family-name:--font-inter) text-base text-zinc-500 leading-relaxed mb-10">
-                Formée auprès des meilleurs experts internationaux, Anastasiia Lymar vous accueille dans des cabinets intimistes à Saint-Georges-de-Didonne et à Beaune. Chaque intervention est pensée sur-mesure : formes, pigments, technique — tout est choisi pour sublimer ce qui vous est propre.
+                Formée auprès des meilleurs experts internationaux, Anastasiia Lymar vous accueille dans son cabinet intimiste à Saint-Georges-de-Didonne. Chaque intervention est pensée sur-mesure : formes, pigments, technique — tout est choisi pour sublimer ce qui vous est propre.
               </p>
             </FadeUp>
 

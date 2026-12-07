@@ -1,11 +1,12 @@
 ﻿import Link from "next/link";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, Phone } from "lucide-react";
+import { PHONE, PHONE_HREF } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="bg-zinc-950 text-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex flex-col items-center w-fit leading-tight mb-3">
@@ -37,24 +38,11 @@ export default function Footer() {
                 <Clock size={13} className="text-zinc-600 shrink-0" />
                 <p className="font-(family-name:--font-inter) text-xs text-zinc-400">Lun–Sam 9h–19h</p>
               </div>
-            </div>
-          </div>
-
-          {/* Cabinet 2 */}
-          <div>
-            <h4 className="font-(family-name:--font-inter) text-xs tracking-widest uppercase text-zinc-500 mb-4">
-              Beaune
-            </h4>
-            <div className="space-y-2">
-              <div className="flex items-start gap-2">
-                <MapPin size={13} className="text-zinc-600 mt-0.5 shrink-0" />
-                <p className="font-(family-name:--font-inter) text-xs text-zinc-400">
-                  3 Rue du Moulin Noizé<br />21200 Beaune
-                </p>
-              </div>
               <div className="flex items-center gap-2">
-                <Clock size={13} className="text-zinc-600 shrink-0" />
-                <p className="font-(family-name:--font-inter) text-xs text-zinc-400">Sur rendez-vous</p>
+                <Phone size={13} className="text-zinc-600 shrink-0" />
+                <a href={PHONE_HREF} className="font-(family-name:--font-inter) text-xs text-zinc-400 hover:text-white transition-colors">
+                  {PHONE}
+                </a>
               </div>
             </div>
           </div>

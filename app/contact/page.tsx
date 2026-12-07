@@ -1,16 +1,16 @@
 ﻿import type { Metadata } from "next";
 import { FadeUp } from "@/components/AnimatedSection";
-import { MapPin, Clock, CreditCard } from "lucide-react";
+import { MapPin, Clock, CreditCard, Phone } from "lucide-react";
 import Image from "next/image";
 import MapboxMap from "@/components/MapboxMap";
 import BookingButtons from "@/components/BookingButtons";
-import { PLANITY_LOCATIONS } from "@/lib/site";
+import { PLANITY, PHONE, PHONE_HREF } from "@/lib/site";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact & Rendez-vous — Lymar Dermo Esthetic · Saint-Georges-de-Didonne",
   description:
-    "Prenez rendez-vous avec Anastasiia Lymar. Cabinet de maquillage permanent à Saint-Georges-de-Didonne et Beaune. Réservation en ligne via Planity.",
+    "Prenez rendez-vous avec Anastasiia Lymar. Cabinet de maquillage permanent à Saint-Georges-de-Didonne. Réservation en ligne via Planity.",
   alternates: { canonical: "https://www.lymardermoesthetic.fr/contact" },
 };
 
@@ -20,19 +20,9 @@ const cabinets = [
     adresse: "34 Rue Henri Collignon",
     cp: "17110",
     maps: "https://maps.google.com/?q=34+Rue+Henri+Collignon,+17110+Saint-Georges-de-Didonne",
-    planity: PLANITY_LOCATIONS[0].href,
+    planity: PLANITY,
     lng: -1.0008,
     lat: 45.6025,
-    zoom: 16,
-  },
-  {
-    ville: "Beaune",
-    adresse: "3 Rue du Moulin Noizé",
-    cp: "21200",
-    maps: "https://maps.google.com/?q=3+Rue+du+Moulin+Noizé,+21200+Beaune",
-    planity: PLANITY_LOCATIONS[1].href,
-    lng: 4.8378,
-    lat: 47.0221,
     zoom: 16,
   },
 ];
@@ -72,6 +62,15 @@ export default function ContactPage() {
                   </div>
                 </div>
               ))}
+              <div className="flex items-center gap-3">
+                <Phone size={14} className="text-zinc-400 shrink-0" />
+                <a
+                  href={PHONE_HREF}
+                  className="font-(family-name:--font-inter) text-xs text-zinc-500 hover:text-black transition-colors"
+                >
+                  {PHONE}
+                </a>
+              </div>
               <div className="flex items-center gap-3">
                 <Clock size={14} className="text-zinc-400 shrink-0" />
                 <p className="font-(family-name:--font-inter) text-xs text-zinc-500">
@@ -124,14 +123,14 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeUp>
             <p className="text-xs tracking-[0.25em] uppercase font-(family-name:--font-inter) text-zinc-400 mb-3">
-              Nos cabinets
+              Notre cabinet
             </p>
             <h2 className="font-logo text-4xl font-semibold text-black mb-14">
-              Deux adresses, une expertise
+              Une adresse, une expertise
             </h2>
           </FadeUp>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8 max-w-3xl">
             {cabinets.map((c) => (
               <FadeUp key={c.ville}>
                 <div className="border border-zinc-100 overflow-hidden">

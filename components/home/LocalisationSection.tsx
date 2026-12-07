@@ -13,16 +13,6 @@ const cabinets = [
     lat: 45.6025,
     zoom: 16,
   },
-  {
-    ville: "Beaune",
-    adresse: "3 Rue du Moulin Noizé",
-    cp: "21200",
-    horaires: "Sur rendez-vous uniquement",
-    maps: "https://maps.google.com/?q=3+Rue+du+Moulin+Noizé,+21200+Beaune",
-    lng: 4.8378,
-    lat: 47.0221,
-    zoom: 16,
-  },
 ];
 
 export default function LocalisationSection() {
@@ -31,14 +21,14 @@ export default function LocalisationSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeUp>
           <p className="text-xs tracking-[0.25em] uppercase font-(family-name:--font-inter) text-zinc-400 mb-3">
-            Nos cabinets
+            Notre cabinet
           </p>
           <h2 className="font-logo text-4xl font-semibold text-black mb-14">
-            Deux adresses, une expertise
+            Une adresse, une expertise
           </h2>
         </FadeUp>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8 max-w-3xl">
           {cabinets.map((c) => (
             <FadeUp key={c.ville}>
               <div className="border border-zinc-100 overflow-hidden">

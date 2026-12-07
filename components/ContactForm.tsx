@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { sendContactEmail, type ContactState } from "@/app/actions/contact";
-import { PLANITY_LOCATIONS } from "@/lib/site";
+import { PLANITY, PHONE, PHONE_HREF } from "@/lib/site";
 
 const initial: ContactState = { status: "idle" };
 
@@ -114,20 +114,19 @@ export default function ContactForm() {
                 {pending ? "Envoi…" : "Envoyer"}
               </Button>
               <p className="font-(family-name:--font-inter) text-xs text-zinc-400">
-                Pour une réservation rapide, privilégiez Planity —{" "}
-                {PLANITY_LOCATIONS.map((loc, i) => (
-                  <span key={loc.href}>
-                    <a
-                      href={loc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-black transition-colors"
-                    >
-                      {loc.city}
-                    </a>
-                    {i < PLANITY_LOCATIONS.length - 1 && " · "}
-                  </span>
-                ))}
+                Pour une réservation rapide, privilégiez{" "}
+                <a
+                  href={PLANITY}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-black transition-colors"
+                >
+                  Planity
+                </a>{" "}
+                ou appelez le{" "}
+                <a href={PHONE_HREF} className="underline hover:text-black transition-colors whitespace-nowrap">
+                  {PHONE}
+                </a>
               </p>
             </div>
           </form>

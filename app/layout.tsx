@@ -16,7 +16,7 @@ const inter = Montserrat({
 });
 
 const description =
-  "Cabinet de maquillage permanent et pigmentation correctrice à Saint-Georges-de-Didonne et Beaune. Anastasiia Lymar, experte internationale. Sourcils, lèvres, yeux. RDV en ligne.";
+  "Cabinet de maquillage permanent et pigmentation correctrice à Saint-Georges-de-Didonne. Anastasiia Lymar, experte internationale. Sourcils, lèvres, yeux. RDV en ligne.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "pigmentation correctrice",
     "tricopigmentation",
     "Saint-Georges-de-Didonne",
-    "Beaune",
     "Anastasiia Lymar",
     "Charente-Maritime",
   ],
@@ -77,6 +76,7 @@ const localBusinessSchema = {
   url: SITE_URL,
   image: `${SITE_URL}/images/hero.webp`,
   priceRange: "€€",
+  telephone: "+33612553324",
   address: {
     "@type": "PostalAddress",
     streetAddress: "34 Rue Henri Collignon",

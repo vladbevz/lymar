@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown, Phone } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { PLANITY_LOCATIONS } from "@/lib/site";
+import { PLANITY, PHONE, PHONE_HREF } from "@/lib/site";
 
 const prestations = [
   { label: "Sourcils", href: "/prestations/sourcils" },
@@ -27,17 +27,12 @@ const navLinks = [
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [prestationsOpen, setPrestationsOpen] = useState(false);
-  const [bookingOpen, setBookingOpen] = useState(false);
   const prestationsRef = useRef<HTMLDivElement>(null);
-  const bookingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
       if (prestationsRef.current && !prestationsRef.current.contains(e.target as Node)) {
         setPrestationsOpen(false);
-      }
-      if (bookingRef.current && !bookingRef.current.contains(e.target as Node)) {
-        setBookingOpen(false);
       }
     }
     document.addEventListener("mousedown", handleOutside);
@@ -95,35 +90,25 @@ export default function Header() {
             </Link>
           ))}
 
-          <div className="relative" ref={bookingRef}>
+          <div className="flex items-center gap-2">
             <Button
-              onClick={() => setBookingOpen((v) => !v)}
-              className="bg-black text-white hover:bg-zinc-800 rounded-none px-5 py-2 tracking-widest uppercase text-xs font-(family-name:--font-inter) h-auto gap-1.5"
+              asChild
+              className="bg-black text-white hover:bg-zinc-800 rounded-none px-5 py-2 tracking-widest uppercase text-xs font-(family-name:--font-inter) h-auto border border-black"
             >
-              Réserver
-              <ChevronDown size={10} className={`transition-transform duration-200 ${bookingOpen ? "rotate-180" : ""}`} />
+              <a href={PLANITY} target="_blank" rel="noopener noreferrer">
+                Réserver
+              </a>
             </Button>
-            {bookingOpen && (
-              <div className="absolute right-0 top-full mt-1 w-60 bg-white border border-zinc-200 shadow-sm z-50 py-1">
-                {PLANITY_LOCATIONS.map((loc) => (
-                  <a
-                    key={loc.href}
-                    href={loc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setBookingOpen(false)}
-                    className="flex flex-col px-4 py-3 hover:bg-zinc-50 transition-colors"
-                  >
-                    <span className="font-(family-name:--font-inter) text-xs tracking-widest uppercase text-black">
-                      {loc.city}
-                    </span>
-                    <span className="font-(family-name:--font-inter) text-[10px] text-zinc-400 mt-0.5">
-                      Réserver sur Planity →
-                    </span>
-                  </a>
-                ))}
-              </div>
-            )}
+            <Button
+              asChild
+              variant="outline"
+              className="border-black text-black bg-transparent hover:bg-black hover:text-white rounded-none px-5 py-2 tracking-widest uppercase text-xs font-(family-name:--font-inter) h-auto gap-1.5"
+            >
+              <a href={PHONE_HREF} aria-label={`Appeler le ${PHONE}`}>
+                <Phone size={11} strokeWidth={1.5} />
+                Appeler
+              </a>
+            </Button>
           </div>
         </nav>
 
@@ -163,19 +148,26 @@ export default function Header() {
                 </Link>
               ))}
               <div className="mt-6 px-4 flex flex-col gap-2">
-                {PLANITY_LOCATIONS.map((loc) => (
-                  <a
-                    key={loc.href}
-                    href={loc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex flex-col items-center bg-black text-white hover:bg-zinc-800 transition-colors py-3 gap-0.5"
-                  >
-                    <span className="font-(family-name:--font-inter) text-xs tracking-widest uppercase">Réserver</span>
-                    <span className="font-(family-name:--font-inter) text-[10px] text-zinc-400 normal-case tracking-wide">{loc.city}</span>
-                  </a>
-                ))}
+                <a
+                  href={PLANITY}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center bg-black text-white hover:bg-zinc-800 transition-colors py-3 font-(family-name:--font-inter) text-xs tracking-widest uppercase"
+                >
+                  Réserver
+                </a>
+                <a
+                  href={PHONE_HREF}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex flex-col items-center border border-black text-black hover:bg-black hover:text-white transition-colors py-3 gap-0.5"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-(family-name:--font-inter) text-xs tracking-widest uppercase">
+                    <Phone size={11} strokeWidth={1.5} />
+                    Appeler
+                  </span>
+                  <span className="font-(family-name:--font-inter) text-[10px] opacity-60 tracking-wide">{PHONE}</span>
+                </a>
               </div>
             </nav>
           </SheetContent>

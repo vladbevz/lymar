@@ -62,7 +62,6 @@ export default function PrestaPageLayout({
         },
         areaServed: [
           { "@type": "City", "name": "Saint-Georges-de-Didonne" },
-          { "@type": "City", "name": "Beaune" },
         ],
         offers: services.map((s) => ({
           "@type": "Offer",

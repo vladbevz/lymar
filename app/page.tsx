@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Lymar Dermo Esthetic — Maquillage Permanent Saint-Georges-de-Didonne",
   description:
-    "Cabinet de maquillage permanent et pigmentation correctrice à Saint-Georges-de-Didonne et Beaune. Anastasiia Lymar, experte internationale. Sourcils, lèvres, yeux. RDV en ligne.",
+    "Cabinet de maquillage permanent et pigmentation correctrice à Saint-Georges-de-Didonne. Anastasiia Lymar, experte internationale. Sourcils, lèvres, yeux. RDV en ligne.",
   alternates: { canonical: SITE_URL },
 };
 
